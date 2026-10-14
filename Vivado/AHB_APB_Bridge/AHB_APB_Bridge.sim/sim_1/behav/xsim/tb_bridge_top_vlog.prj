@@ -1,0 +1,13 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../../../AHB_to_APB_Bridge_Verification_UVM/rtl/ahb_slv_interface.v" \
+"../../../../../../AHB_to_APB_Bridge_Verification_UVM/rtl/apb_controller.v" \
+"../../../../AHB_APB_Bridge.srcs/sources_1/new/apb_slave_model.v" \
+"../../../../../../AHB_to_APB_Bridge_Verification_UVM/rtl/bridge_top.v" \
+"../../../../AHB_APB_Bridge.srcs/sim_1/new/tb_bridge_top.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
