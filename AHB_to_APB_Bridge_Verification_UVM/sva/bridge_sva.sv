@@ -1,13 +1,3 @@
-//=============================================================================
-// Project       : AHB-Lite to APB4 Bridge Verification
-//=============================================================================
-// Filename      : bridge_sva.sv
-// Author        : (your name)
-// Date          : 15-Oct-2026
-//=============================================================================
-// Description   : Bridge level checker, bound into bridge_top
-//                 AHB transfer -> APB transfer -> AHB response
-//=============================================================================
 `ifndef GUARD_BRIDGE_SVA__SV
 `define GUARD_BRIDGE_SVA__SV
 

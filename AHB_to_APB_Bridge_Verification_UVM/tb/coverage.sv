@@ -4,12 +4,10 @@
 class coverage extends uvm_component;
   `uvm_component_utils(coverage)
 
-  local string msg = "[BRIDGE_TB][COVERAGE]";
+  uvm_analysis_imp_cov_ahb #(ahb_transaction, coverage) ahb_item_collected_export;
+  uvm_analysis_imp_cov_apb #(apb_transaction, coverage) apb_item_collected_export;
 
-  uvm_analysis_imp_cov_ahb #(ahb_transaction, coverage) ahb_imp;
-  uvm_analysis_imp_cov_apb #(apb_transaction, coverage) apb_imp;
-
-  /** Sampled values: AHB */
+  // Sampled values: AHB 
   local ahb_transaction::xact_type_enum cv_ahb_type;
   local hsize_e                         cv_ahb_size;
   local hburst_e                        cv_ahb_burst;
@@ -18,7 +16,7 @@ class coverage extends uvm_component;
   local bit[2:0]                        cv_ahb_region;    // 0..NUM_SLAVES-1: slave, 4: unmapped
   local bit                             cv_ahb_resp;
 
-  /** Sampled values: APB */
+  // Sampled values: APB 
   local int                             cv_apb_slave;
   local apb_transaction::xact_type_enum cv_apb_type;
   local bit                             cv_apb_err;
@@ -120,8 +118,8 @@ class coverage extends uvm_component;
 
   virtual function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    ahb_imp = new("ahb_imp", this);
-    apb_imp = new("apb_imp", this);
+    ahb_item_collected_export = new("ahb_item_collected_export", this);
+    apb_item_collected_export = new("apb_item_collected_export", this);
   endfunction: build_phase
 
   virtual function void write_cov_ahb(ahb_transaction t);
@@ -132,7 +130,7 @@ class coverage extends uvm_component;
     cv_ahb_prot   = t.prot[1:0];
     cv_ahb_off    = t.addr[1:0];
     cv_ahb_region = (slave_idx < 0) ? 3'd4 : slave_idx[2:0];
-    cv_ahb_resp   = t.resp[0];
+    cv_ahb_resp   = (t.resp[0] == HRESP_ERROR);
     ahb_cg.sample();
   endfunction: write_cov_ahb
 
@@ -147,8 +145,8 @@ class coverage extends uvm_component;
 
   virtual function void report_phase(uvm_phase phase);
     super.report_phase(phase);
-    `uvm_info(msg,$sformatf("AHB functional coverage = %0.2f%%",ahb_cg.get_inst_coverage()),UVM_LOW)
-    `uvm_info(msg,$sformatf("APB functional coverage = %0.2f%%",apb_cg.get_inst_coverage()),UVM_LOW)
+    `uvm_info(get_type_name(),$sformatf("AHB functional coverage = %0.2f%%", ahb_cg.get_inst_coverage()), UVM_LOW)
+    `uvm_info(get_type_name(),$sformatf("APB functional coverage = %0.2f%%", apb_cg.get_inst_coverage()), UVM_LOW)
   endfunction: report_phase
 
 endclass: coverage

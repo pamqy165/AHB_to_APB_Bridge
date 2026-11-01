@@ -1,14 +1,3 @@
-//=============================================================================
-// Project       : AHB-Lite to APB4 Bridge Verification
-//=============================================================================
-// Filename      : apb_sva.sv
-// Author        : (your name)
-// Date          : 15-Oct-2026
-//=============================================================================
-// Description   : APB4 protocol checker, bound into every apb_if (one per slave)
-//                 - a_apb_m_* : check the bridge (APB master)
-//                 - a_apb_s_* : check the response of apb_agent (VIP self check)
-//=============================================================================
 `ifndef GUARD_APB_SVA__SV
 `define GUARD_APB_SVA__SV
 

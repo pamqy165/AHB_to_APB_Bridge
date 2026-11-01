@@ -1,14 +1,3 @@
-//=============================================================================
-// Project       : AHB-Lite to APB4 Bridge Verification
-//=============================================================================
-// Filename      : ahb_sva.sv
-// Author        : (your name)
-// Date          : 15-Oct-2026
-//=============================================================================
-// Description   : AHB-Lite protocol checker, bound into ahb_if
-//                 - a_ahb_m_*  : check the master (stimulus of ahb_agent)
-//                 - a_ahb_s_*  : check the slave response of the DUT
-//=============================================================================
 `ifndef GUARD_AHB_SVA__SV
 `define GUARD_AHB_SVA__SV
 

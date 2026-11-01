@@ -16,19 +16,22 @@ module testbench;
   logic HRESETn;
 
   initial HCLK = 1'b0;
-  always #5 HCLK = ~HCLK;           // 100MHz
+  always #5 HCLK = ~HCLK;   // 100MHz
 
   initial begin
     HRESETn = 1'b0;
-    repeat(5) @(posedge HCLK);
-    #1 HRESETn = 1'b1;
+    repeat(5) @(posedge HCLK); #1; 
+    HRESETn = 1'b1;
   end
 
   // --------------------------------------------------------------------------
-  // Interfaces: 1 AHB + one APB interface per slave
+  // Interfaces
   // --------------------------------------------------------------------------
   ahb_if ahb_vif(.HCLK(HCLK), .HRESETn(HRESETn));
   apb_if apb_vif[NUM_SLAVES](.PCLK(HCLK), .PRESETn(HRESETn));
+
+  // Only one AHB slave on the bus: HREADY (output of the interconnect mux) = HREADYOUT of the bridge
+  assign ahb_vif.HREADY = ahb_vif.HREADYOUT;
 
   // --------------------------------------------------------------------------
   // APB side of the DUT
@@ -94,15 +97,14 @@ module testbench;
   endgenerate
 
   // --------------------------------------------------------------------------
-  // UVM
+  // UVM configuration and test start
   // --------------------------------------------------------------------------
   initial begin
-    uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
-    /** Interface array needs constant index: add one line when NUM_SLAVES grows */
-    uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif_0", apb_vif[0]);
-    uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif_1", apb_vif[1]);
-    uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif_2", apb_vif[2]);
-    uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif_3", apb_vif[3]);
+    uvm_config_db#(virtual ahb_if)::set(null, "uvm_test_top", "ahb_vif", ahb_vif);
+    uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif_0", apb_vif[0]);
+    uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif_1", apb_vif[1]);
+    uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif_2", apb_vif[2]);
+    uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif_3", apb_vif[3]);
     run_test();
   end
 
