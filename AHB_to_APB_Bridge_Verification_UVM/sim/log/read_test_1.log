@@ -1,0 +1,1950 @@
+# vsim -sv_seed 1 -coverage -coveranalysis -voptargs="+acc" -assertdebug -c testbench -do "coverage save -codeAll -cvg -onexit read_test_1.ucdb; log -r /*; run -all; quit -f;" -l read_test_1.log "+UVM_TESTNAME=read_test" "+UVM_VERBOSITY=UVM_HIGH" 
+# Start time: 23:49:52 on Oct 31,2026
+# Loading /tmp/pamqy165@pamqy165_dpi_5194/linux_x86_64_gcc-7.4.0/export_tramp.so
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# ** Note: (vsim-8785) UVM-aware debugging capabilities will be disabled since no compiled "questa_uvm_pkg" can be found.
+# This also means that later if you turn on UVM-aware debugging your debug simulations may have
+# different random seeds from your non-debug simulations.
+# Loading sv_std.std
+# Loading work.ahb_if(fast)
+# Loading work.apb_if(fast)
+# Loading work.definitions_pkg(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.ahb_pkg(fast)
+# Loading work.seq_pkg(fast)
+# Loading work.apb_pkg(fast)
+# Loading work.env_pkg(fast)
+# Loading work.test_pkg(fast)
+# Loading work.testbench(fast)
+# Loading work.ahb_if(fast__2)
+# Loading work.bridge_top(fast)
+# Loading work.ahb_slv_interface(fast)
+# Loading work.apb_controller(fast)
+# Loading work.apb_if(fast__2)
+# Compiling /tmp/pamqy165@pamqy165_dpi_5194/linux_x86_64_gcc-7.4.0/exportwrapper.c
+# Compiling /tmp/pamqy165@pamqy165_dpi_5194/linux_x86_64_gcc-11/exportwrapper.c
+# Loading /tmp/pamqy165@pamqy165_dpi_5194/linux_x86_64_gcc-11/vsim_auto_compile.so
+# ** Warning: (vsim-8634) Code was not compiled with coverage options.
+# coverage save -codeAll -cvg -onexit read_test_1.ucdb
+#  log -r /*
+#  run -all
+# UVM_INFO /home/pamqy165/Desktop/QuestaSim_2021_2_1/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO /home/pamqy165/Desktop/QuestaSim_2021_2_1/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(453) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+# UVM_INFO @ 0: reporter [RNTST] Running test read_test...
+# UVM_INFO ./../testcase/base_test.sv(38) @ 0: uvm_test_top [read_test] env_cfg:
+# ------------------------------------------------------------
+# Name               Type                     Size  Value     
+# ------------------------------------------------------------
+# cfg                env_cfg                  -     @373      
+#   ahb_cfg_h        ahb_cfg                  -     @374      
+#     is_active      uvm_active_passive_enum  1     UVM_ACTIVE
+#   apb_cfg_h        sa(object)               4     -         
+#     [0]            apb_cfg                  -     @375      
+#       is_active    uvm_active_passive_enum  1     UVM_ACTIVE
+#       slave_idx    integral                 32    'd0       
+#       err_addr_en  integral                 1     1         
+#       err_addr     integral                 12    'hffc     
+#       wait_states  integral                 32    'd0       
+#     [1]            apb_cfg                  -     @376      
+#       is_active    uvm_active_passive_enum  1     UVM_ACTIVE
+#       slave_idx    integral                 32    'd1       
+#       err_addr_en  integral                 1     'd0       
+#       err_addr     integral                 12    'h0       
+#       wait_states  integral                 32    'd1       
+#     [2]            apb_cfg                  -     @377      
+#       is_active    uvm_active_passive_enum  1     UVM_ACTIVE
+#       slave_idx    integral                 32    'd2       
+#       err_addr_en  integral                 1     1         
+#       err_addr     integral                 12    'h10      
+#       wait_states  integral                 32    'd2       
+#     [3]            apb_cfg                  -     @378      
+#       is_active    uvm_active_passive_enum  1     UVM_ACTIVE
+#       slave_idx    integral                 32    'd3       
+#       err_addr_en  integral                 1     'd0       
+#       err_addr     integral                 12    'h0       
+#       wait_states  integral                 32    'd3       
+#   has_scoreboard   integral                 1     1         
+#   has_coverage     integral                 1     1         
+# ------------------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_agent.sv(31) @ 0: uvm_test_top.env.ahb_agt [ahb_agent] Active agent is configured
+# UVM_INFO ./../apb_agt/apb_agent.sv(29) @ 0: uvm_test_top.env.apb_agt_0 [apb_agent] Slave 0: ACTIVE agent is configured
+# UVM_INFO ./../apb_agt/apb_agent.sv(29) @ 0: uvm_test_top.env.apb_agt_1 [apb_agent] Slave 1: ACTIVE agent is configured
+# UVM_INFO ./../apb_agt/apb_agent.sv(29) @ 0: uvm_test_top.env.apb_agt_2 [apb_agent] Slave 2: ACTIVE agent is configured
+# UVM_INFO ./../apb_agt/apb_agent.sv(29) @ 0: uvm_test_top.env.apb_agt_3 [apb_agent] Slave 3: ACTIVE agent is configured
+# UVM_INFO /home/pamqy165/Desktop/QuestaSim_2021_2_1/questasim/verilog_src/uvm-1.2/src/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 55000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1705        
+#   addr        integral         32    'h80000008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'he6b25a3e   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    55000        
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 85000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x008, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 95000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1714     
+#   addr         integral         12    'h8       
+#   pprot        integral         3     'b11      
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000002
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 105000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1705        
+#   addr        integral         32    'h80000008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'he6b25a3e   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5000002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    55000        
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 105000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x80000008, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 105000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1722        
+#   addr        integral         32    'h80000008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5000002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 105000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1742        
+#   addr        integral         32    'h80001008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h23d85ce7   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    105000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 135000: uvm_test_top.env.apb_agt_1.driver [apb_driver] Slave 1:  READ addr = 0x008, 1 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 155000: uvm_test_top.env.apb_agt_1.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1750     
+#   addr         integral         12    'h8       
+#   pprot        integral         3     'b11      
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5010002
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd1       
+#   wait_cycles  integral         32    'd1       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 165000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1742        
+#   addr        integral         32    'h80001008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h23d85ce7   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5010002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    105000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 165000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x80001008, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 165000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1758        
+#   addr        integral         32    'h80001008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5010002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 165000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1778        
+#   addr        integral         32    'h80002008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'hd          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hebbd61a4   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    165000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 195000: uvm_test_top.env.apb_agt_2.driver [apb_driver] Slave 2:  READ addr = 0x008, 2 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 225000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1786     
+#   addr         integral         12    'h8       
+#   pprot        integral         3     'b10      
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5020002
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd2       
+#   wait_cycles  integral         32    'd2       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 235000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1778        
+#   addr        integral         32    'h80002008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'hd          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hebbd61a4   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5020002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    165000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 235000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x80002008, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 235000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1794        
+#   addr        integral         32    'h80002008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'hd          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5020002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 235000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1814        
+#   addr        integral         32    'h80003008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hf2807fc9   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    235000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 265000: uvm_test_top.env.apb_agt_3.driver [apb_driver] Slave 3:  READ addr = 0x008, 3 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 305000: uvm_test_top.env.apb_agt_3.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1822     
+#   addr         integral         12    'h8       
+#   pprot        integral         3     'b11      
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5030002
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd3       
+#   wait_cycles  integral         32    'd3       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 315000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1814        
+#   addr        integral         32    'h80003008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hf2807fc9   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5030002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    235000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 315000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x80003008, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 315000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1830        
+#   addr        integral         32    'h80003008   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h7          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5030002   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 315000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1850        
+#   addr        integral         32    'h8000000d   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_BYTE   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'he          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hffb5f43f   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    315000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 345000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x00d, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 355000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1858     
+#   addr         integral         12    'hd       
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000003
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 365000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1850        
+#   addr        integral         32    'h8000000d   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_BYTE   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'he          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hffb5f43f   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5000003   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    315000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 365000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_BYTE HTRANS_NONSEQ, addr=0x8000000d, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 365000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1866        
+#   addr        integral         32    'h8000000d   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_BYTE   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'he          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5000003   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 365000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1886        
+#   addr        integral         32    'h80001012   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_HALF   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h8          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hdd668f7    
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    365000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 395000: uvm_test_top.env.apb_agt_1.driver [apb_driver] Slave 1:  READ addr = 0x012, 1 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 415000: uvm_test_top.env.apb_agt_1.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1894     
+#   addr         integral         12    'h12      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5010004
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd1       
+#   wait_cycles  integral         32    'd1       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 425000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1886        
+#   addr        integral         32    'h80001012   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_HALF   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h8          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'hdd668f7    
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5010004   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    365000       
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 425000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_HALF HTRANS_NONSEQ, addr=0x80001012, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 425000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1902        
+#   addr        integral         32    'h80001012   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_HALF   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h8          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5010004   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 425000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @1922       
+#   addr        integral         32    'h80002040  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_INCR4
+#   prot        integral         4     'hc         
+#   wdata       da(integral)     4     -           
+#     [0]       integral         32    'h3ae267a3  
+#     [1]       integral         32    'h36e1ae89  
+#     [2]       integral         32    'h83ad39c7  
+#     [3]       integral         32    'h3cc2b6fd  
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd4         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     4     -           
+#     [0]       integral         32    'h0         
+#     [1]       integral         32    'h0         
+#     [2]       integral         32    'h0         
+#     [3]       integral         32    'h0         
+#   resp        array(hresp_e)   4     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#     [1]       hresp_e          1     HRESP_OKAY  
+#     [2]       hresp_e          1     HRESP_OKAY  
+#     [3]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_IDLE 
+#   beat_index  integral         32    'd0         
+#   begin_time  time             64    425000      
+# -------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 455000: uvm_test_top.env.apb_agt_2.driver [apb_driver] Slave 2:  READ addr = 0x040, 2 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 485000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1930     
+#   addr         integral         12    'h40      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5020010
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd2       
+#   wait_cycles  integral         32    'd2       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 495000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR4 HSIZE_WORD HTRANS_NONSEQ, addr=0x80002040, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 495000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @1936        
+#   addr        integral         32    'h80002040   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_INCR4 
+#   prot        integral         4     'hc          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5020010   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 515000: uvm_test_top.env.apb_agt_2.driver [apb_driver] Slave 2:  READ addr = 0x044, 2 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 545000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1946     
+#   addr         integral         12    'h44      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5020011
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd2       
+#   wait_cycles  integral         32    'd2       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 555000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR4 HSIZE_WORD HTRANS_SEQ, addr=0x80002044, beat_index=1, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 555000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @1952       
+#   addr        integral         32    'h80002044  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_INCR4
+#   prot        integral         4     'hc         
+#   wdata       da(integral)     1     -           
+#     [0]       integral         32    'h0         
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd1         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     1     -           
+#     [0]       integral         32    'ha5020011  
+#   resp        array(hresp_e)   1     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_SEQ  
+#   beat_index  integral         32    'd1         
+# -------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 575000: uvm_test_top.env.apb_agt_2.driver [apb_driver] Slave 2:  READ addr = 0x048, 2 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 605000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1962     
+#   addr         integral         12    'h48      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5020012
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd2       
+#   wait_cycles  integral         32    'd2       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 615000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR4 HSIZE_WORD HTRANS_SEQ, addr=0x80002048, beat_index=2, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 615000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @1968       
+#   addr        integral         32    'h80002048  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_INCR4
+#   prot        integral         4     'hc         
+#   wdata       da(integral)     1     -           
+#     [0]       integral         32    'h0         
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd1         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     1     -           
+#     [0]       integral         32    'ha5020012  
+#   resp        array(hresp_e)   1     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_SEQ  
+#   beat_index  integral         32    'd2         
+# -------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 635000: uvm_test_top.env.apb_agt_2.driver [apb_driver] Slave 2:  READ addr = 0x04c, 2 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 665000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @1978     
+#   addr         integral         12    'h4c      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5020013
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd2       
+#   wait_cycles  integral         32    'd2       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 675000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @1922       
+#   addr        integral         32    'h80002040  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_INCR4
+#   prot        integral         4     'hc         
+#   wdata       da(integral)     4     -           
+#     [0]       integral         32    'h3ae267a3  
+#     [1]       integral         32    'h36e1ae89  
+#     [2]       integral         32    'h83ad39c7  
+#     [3]       integral         32    'h3cc2b6fd  
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd4         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     4     -           
+#     [0]       integral         32    'ha5020010  
+#     [1]       integral         32    'ha5020011  
+#     [2]       integral         32    'ha5020012  
+#     [3]       integral         32    'ha5020013  
+#   resp        array(hresp_e)   4     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#     [1]       hresp_e          1     HRESP_OKAY  
+#     [2]       hresp_e          1     HRESP_OKAY  
+#     [3]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_IDLE 
+#   beat_index  integral         32    'd0         
+#   begin_time  time             64    425000      
+# -------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 675000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR4 HSIZE_WORD HTRANS_SEQ, addr=0x8000204c, beat_index=3, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 675000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @1986       
+#   addr        integral         32    'h8000204c  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_INCR4
+#   prot        integral         4     'hc         
+#   wdata       da(integral)     1     -           
+#     [0]       integral         32    'h0         
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd1         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     1     -           
+#     [0]       integral         32    'ha5020013  
+#   resp        array(hresp_e)   1     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_SEQ  
+#   beat_index  integral         32    'd3         
+# -------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 675000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @2006       
+#   addr        integral         32    'h80003048  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_WRAP4
+#   prot        integral         4     'h0         
+#   wdata       da(integral)     4     -           
+#     [0]       integral         32    'h7a98efc5  
+#     [1]       integral         32    'h48806b8a  
+#     [2]       integral         32    'h49b6fb79  
+#     [3]       integral         32    'hd00c86d5  
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd4         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     4     -           
+#     [0]       integral         32    'h0         
+#     [1]       integral         32    'h0         
+#     [2]       integral         32    'h0         
+#     [3]       integral         32    'h0         
+#   resp        array(hresp_e)   4     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#     [1]       hresp_e          1     HRESP_OKAY  
+#     [2]       hresp_e          1     HRESP_OKAY  
+#     [3]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_IDLE 
+#   beat_index  integral         32    'd0         
+#   begin_time  time             64    675000      
+# -------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 705000: uvm_test_top.env.apb_agt_3.driver [apb_driver] Slave 3:  READ addr = 0x048, 3 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 745000: uvm_test_top.env.apb_agt_3.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2014     
+#   addr         integral         12    'h48      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5030012
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd3       
+#   wait_cycles  integral         32    'd3       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 755000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_WRAP4 HSIZE_WORD HTRANS_NONSEQ, addr=0x80003048, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 755000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2020        
+#   addr        integral         32    'h80003048   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_WRAP4 
+#   prot        integral         4     'h0          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5030012   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 775000: uvm_test_top.env.apb_agt_3.driver [apb_driver] Slave 3:  READ addr = 0x04c, 3 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 815000: uvm_test_top.env.apb_agt_3.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2030     
+#   addr         integral         12    'h4c      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5030013
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd3       
+#   wait_cycles  integral         32    'd3       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 825000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_WRAP4 HSIZE_WORD HTRANS_SEQ, addr=0x8000304c, beat_index=1, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 825000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @2036       
+#   addr        integral         32    'h8000304c  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_WRAP4
+#   prot        integral         4     'h0         
+#   wdata       da(integral)     1     -           
+#     [0]       integral         32    'h0         
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd1         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     1     -           
+#     [0]       integral         32    'ha5030013  
+#   resp        array(hresp_e)   1     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_SEQ  
+#   beat_index  integral         32    'd1         
+# -------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 845000: uvm_test_top.env.apb_agt_3.driver [apb_driver] Slave 3:  READ addr = 0x040, 3 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 885000: uvm_test_top.env.apb_agt_3.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2046     
+#   addr         integral         12    'h40      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5030010
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd3       
+#   wait_cycles  integral         32    'd3       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 895000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_WRAP4 HSIZE_WORD HTRANS_SEQ, addr=0x80003040, beat_index=2, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 895000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @2052       
+#   addr        integral         32    'h80003040  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_WRAP4
+#   prot        integral         4     'h0         
+#   wdata       da(integral)     1     -           
+#     [0]       integral         32    'h0         
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd1         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     1     -           
+#     [0]       integral         32    'ha5030010  
+#   resp        array(hresp_e)   1     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_SEQ  
+#   beat_index  integral         32    'd2         
+# -------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 915000: uvm_test_top.env.apb_agt_3.driver [apb_driver] Slave 3:  READ addr = 0x044, 3 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 955000: uvm_test_top.env.apb_agt_3.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2062     
+#   addr         integral         12    'h44      
+#   pprot        integral         3     'b110     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5030011
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd3       
+#   wait_cycles  integral         32    'd3       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 965000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @2006       
+#   addr        integral         32    'h80003048  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_WRAP4
+#   prot        integral         4     'h0         
+#   wdata       da(integral)     4     -           
+#     [0]       integral         32    'h7a98efc5  
+#     [1]       integral         32    'h48806b8a  
+#     [2]       integral         32    'h49b6fb79  
+#     [3]       integral         32    'hd00c86d5  
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd4         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     4     -           
+#     [0]       integral         32    'ha5030012  
+#     [1]       integral         32    'ha5030013  
+#     [2]       integral         32    'ha5030010  
+#     [3]       integral         32    'ha5030011  
+#   resp        array(hresp_e)   4     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#     [1]       hresp_e          1     HRESP_OKAY  
+#     [2]       hresp_e          1     HRESP_OKAY  
+#     [3]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_IDLE 
+#   beat_index  integral         32    'd0         
+#   begin_time  time             64    675000      
+# -------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 965000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_WRAP4 HSIZE_WORD HTRANS_SEQ, addr=0x80003044, beat_index=3, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 965000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# -------------------------------------------------
+# Name          Type             Size  Value       
+# -------------------------------------------------
+# xact          ahb_transaction  -     @2070       
+#   addr        integral         32    'h80003044  
+#   xact_type   xact_type_enum   1     READ        
+#   xfer_size   hsize_e          3     HSIZE_WORD  
+#   burst_type  hburst_e         3     HBURST_WRAP4
+#   prot        integral         4     'h0         
+#   wdata       da(integral)     1     -           
+#     [0]       integral         32    'h0         
+#   unmapped    integral         1     'd0         
+#   num_beats   integral         32    'd1         
+#   lock        integral         1     'h0         
+#   rdata       da(integral)     1     -           
+#     [0]       integral         32    'ha5030011  
+#   resp        array(hresp_e)   1     -           
+#     [0]       hresp_e          1     HRESP_OKAY  
+#   htrans      htrans_e         2     HTRANS_SEQ  
+#   beat_index  integral         32    'd3         
+# -------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 965000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2090      
+#   addr        integral         32    'h80000100 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     11    -          
+#     [0]       integral         32    'h9cc8ad1b 
+#     [1]       integral         32    'hf8c718b0 
+#     [2]       integral         32    'hf4ec1ac3 
+#     [3]       integral         32    'h5be7c62  
+#     [4]       integral         32    'ha5130866 
+#     ...       ...              ...   ...        
+#     [6]       integral         32    'h199d845a 
+#     [7]       integral         32    'h2af8d94b 
+#     [8]       integral         32    'hb4a93904 
+#     [9]       integral         32    'h6997c6c2 
+#     [10]      integral         32    'h41d08c53 
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd11       
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     11    -          
+#     [0]       integral         32    'h0        
+#     [1]       integral         32    'h0        
+#     [2]       integral         32    'h0        
+#     [3]       integral         32    'h0        
+#     [4]       integral         32    'h0        
+#     ...       ...              ...   ...        
+#     [6]       integral         32    'h0        
+#     [7]       integral         32    'h0        
+#     [8]       integral         32    'h0        
+#     [9]       integral         32    'h0        
+#     [10]      integral         32    'h0        
+#   resp        array(hresp_e)   11    -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#     [1]       hresp_e          1     HRESP_OKAY 
+#     [2]       hresp_e          1     HRESP_OKAY 
+#     [3]       hresp_e          1     HRESP_OKAY 
+#     [4]       hresp_e          1     HRESP_OKAY 
+#     ...       ...              ...   ...        
+#     [6]       hresp_e          1     HRESP_OKAY 
+#     [7]       hresp_e          1     HRESP_OKAY 
+#     [8]       hresp_e          1     HRESP_OKAY 
+#     [9]       hresp_e          1     HRESP_OKAY 
+#     [10]      hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_IDLE
+#   beat_index  integral         32    'd0        
+#   begin_time  time             64    965000     
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 995000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x100, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1005000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2098     
+#   addr         integral         12    'h100     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000040
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1015000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_NONSEQ, addr=0x80000100, beat_index=0, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1015000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2104        
+#   addr        integral         32    'h80000100   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_INCR  
+#   prot        integral         4     'ha          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha5000040   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1035000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x104, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1045000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2114     
+#   addr         integral         12    'h104     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000041
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1055000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000104, beat_index=1, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1055000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2120      
+#   addr        integral         32    'h80000104 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000041 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd1        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1075000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x108, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1085000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2130     
+#   addr         integral         12    'h108     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000042
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1095000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000108, beat_index=2, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1095000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2136      
+#   addr        integral         32    'h80000108 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000042 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd2        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1115000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x10c, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1125000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2146     
+#   addr         integral         12    'h10c     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000043
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1135000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x8000010c, beat_index=3, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1135000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2152      
+#   addr        integral         32    'h8000010c 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000043 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd3        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1155000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x110, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1165000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2162     
+#   addr         integral         12    'h110     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000044
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1175000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000110, beat_index=4, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1175000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2168      
+#   addr        integral         32    'h80000110 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000044 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd4        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1195000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x114, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1205000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2178     
+#   addr         integral         12    'h114     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000045
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1215000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000114, beat_index=5, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1215000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2184      
+#   addr        integral         32    'h80000114 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000045 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd5        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1235000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x118, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1245000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2194     
+#   addr         integral         12    'h118     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000046
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1255000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000118, beat_index=6, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1255000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2200      
+#   addr        integral         32    'h80000118 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000046 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd6        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1275000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x11c, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1285000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2210     
+#   addr         integral         12    'h11c     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000047
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1295000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x8000011c, beat_index=7, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1295000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2216      
+#   addr        integral         32    'h8000011c 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000047 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd7        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1315000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x120, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1325000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2226     
+#   addr         integral         12    'h120     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000048
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1335000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000120, beat_index=8, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1335000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2232      
+#   addr        integral         32    'h80000120 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000048 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd8        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1355000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x124, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1365000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2242     
+#   addr         integral         12    'h124     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5000049
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1375000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000124, beat_index=9, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1375000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2248      
+#   addr        integral         32    'h80000124 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha5000049 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd9        
+# ------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1395000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0x128, 0 wait state(s), error = 0
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1405000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2258     
+#   addr         integral         12    'h128     
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha500004a
+#   slverr       integral         1     'd0       
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 1415000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2090      
+#   addr        integral         32    'h80000100 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     11    -          
+#     [0]       integral         32    'h9cc8ad1b 
+#     [1]       integral         32    'hf8c718b0 
+#     [2]       integral         32    'hf4ec1ac3 
+#     [3]       integral         32    'h5be7c62  
+#     [4]       integral         32    'ha5130866 
+#     ...       ...              ...   ...        
+#     [6]       integral         32    'h199d845a 
+#     [7]       integral         32    'h2af8d94b 
+#     [8]       integral         32    'hb4a93904 
+#     [9]       integral         32    'h6997c6c2 
+#     [10]      integral         32    'h41d08c53 
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd11       
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     11    -          
+#     [0]       integral         32    'ha5000040 
+#     [1]       integral         32    'ha5000041 
+#     [2]       integral         32    'ha5000042 
+#     [3]       integral         32    'ha5000043 
+#     [4]       integral         32    'ha5000044 
+#     ...       ...              ...   ...        
+#     [6]       integral         32    'ha5000046 
+#     [7]       integral         32    'ha5000047 
+#     [8]       integral         32    'ha5000048 
+#     [9]       integral         32    'ha5000049 
+#     [10]      integral         32    'ha500004a 
+#   resp        array(hresp_e)   11    -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#     [1]       hresp_e          1     HRESP_OKAY 
+#     [2]       hresp_e          1     HRESP_OKAY 
+#     [3]       hresp_e          1     HRESP_OKAY 
+#     [4]       hresp_e          1     HRESP_OKAY 
+#     ...       ...              ...   ...        
+#     [6]       hresp_e          1     HRESP_OKAY 
+#     [7]       hresp_e          1     HRESP_OKAY 
+#     [8]       hresp_e          1     HRESP_OKAY 
+#     [9]       hresp_e          1     HRESP_OKAY 
+#     [10]      hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_IDLE
+#   beat_index  integral         32    'd0        
+#   begin_time  time             64    965000     
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1415000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_INCR HSIZE_WORD HTRANS_SEQ, addr=0x80000128, beat_index=10, resp=HRESP_OKAY
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1415000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# ------------------------------------------------
+# Name          Type             Size  Value      
+# ------------------------------------------------
+# xact          ahb_transaction  -     @2266      
+#   addr        integral         32    'h80000128 
+#   xact_type   xact_type_enum   1     READ       
+#   xfer_size   hsize_e          3     HSIZE_WORD 
+#   burst_type  hburst_e         3     HBURST_INCR
+#   prot        integral         4     'ha        
+#   wdata       da(integral)     1     -          
+#     [0]       integral         32    'h0        
+#   unmapped    integral         1     'd0        
+#   num_beats   integral         32    'd1        
+#   lock        integral         1     'h0        
+#   rdata       da(integral)     1     -          
+#     [0]       integral         32    'ha500004a 
+#   resp        array(hresp_e)   1     -          
+#     [0]       hresp_e          1     HRESP_OKAY 
+#   htrans      htrans_e         2     HTRANS_SEQ 
+#   beat_index  integral         32    'd10       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 1415000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2286        
+#   addr        integral         32    'h80000ffc   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h9          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h16e4d646   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    1415000      
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1445000: uvm_test_top.env.apb_agt_0.driver [apb_driver] Slave 0:  READ addr = 0xffc, 0 wait state(s), error = 1
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1455000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2294     
+#   addr         integral         12    'hffc     
+#   pprot        integral         3     'b10      
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha50003ff
+#   slverr       integral         1     1         
+#   slave_idx    integral         32    'd0       
+#   wait_cycles  integral         32    'd0       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 1485000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2286        
+#   addr        integral         32    'h80000ffc   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h9          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h16e4d646   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha500004a   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_ERROR  
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    1415000      
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1485000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x80000ffc, beat_index=0, resp=HRESP_ERROR
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1485000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2302        
+#   addr        integral         32    'h80000ffc   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h9          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha500004a   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_ERROR  
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 1485000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2322        
+#   addr        integral         32    'h80002010   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h6          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h5a1a7758   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    1485000      
+# --------------------------------------------------
+# 
+# UVM_INFO ./../apb_agt/apb_driver.sv(52) @ 1515000: uvm_test_top.env.apb_agt_2.driver [apb_driver] Slave 2:  READ addr = 0x010, 2 wait state(s), error = 1
+# UVM_INFO ./../apb_agt/apb_monitor.sv(84) @ 1545000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Collected transfer:
+# ------------------------------------------------
+# Name           Type             Size  Value     
+# ------------------------------------------------
+# xact           apb_transaction  -     @2330     
+#   addr         integral         12    'h10      
+#   pprot        integral         3     'b111     
+#   xact_type    xact_type_enum   1     READ      
+#   wdata        integral         32    'h0       
+#   pstrb        integral         4     'b0       
+#   rdata        integral         32    'ha5020004
+#   slverr       integral         1     1         
+#   slave_idx    integral         32    'd2       
+#   wait_cycles  integral         32    'd2       
+# ------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 1575000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2322        
+#   addr        integral         32    'h80002010   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h6          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h5a1a7758   
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha500004a   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_ERROR  
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    1485000      
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1575000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x80002010, beat_index=0, resp=HRESP_ERROR
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1575000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2338        
+#   addr        integral         32    'h80002010   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h6          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     'd0          
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha500004a   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_ERROR  
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(117) @ 1575000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Get transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2358        
+#   addr        integral         32    'h90000000   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h1          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h158e18ff   
+#   unmapped    integral         1     1            
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_OKAY   
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    1575000      
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_driver.sv(74) @ 1615000: uvm_test_top.env.ahb_agt.driver [ahb_driver] Done transaction:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2358        
+#   addr        integral         32    'h90000000   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h1          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h158e18ff   
+#   unmapped    integral         1     1            
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha500004a   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_ERROR  
+#   htrans      htrans_e         2     HTRANS_IDLE  
+#   beat_index  integral         32    'd0          
+#   begin_time  time             64    1575000      
+# --------------------------------------------------
+# 
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(90) @ 1615000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat: READ HBURST_SINGLE HSIZE_WORD HTRANS_NONSEQ, addr=0x90000000, beat_index=0, resp=HRESP_ERROR
+# UVM_INFO ./../ahb_agt/ahb_monitor.sv(93) @ 1615000: uvm_test_top.env.ahb_agt.monitor [ahb_monitor] Collected beat:
+# --------------------------------------------------
+# Name          Type             Size  Value        
+# --------------------------------------------------
+# xact          ahb_transaction  -     @2366        
+#   addr        integral         32    'h90000000   
+#   xact_type   xact_type_enum   1     READ         
+#   xfer_size   hsize_e          3     HSIZE_WORD   
+#   burst_type  hburst_e         3     HBURST_SINGLE
+#   prot        integral         4     'h1          
+#   wdata       da(integral)     1     -            
+#     [0]       integral         32    'h0          
+#   unmapped    integral         1     1            
+#   num_beats   integral         32    'd1          
+#   lock        integral         1     'h0          
+#   rdata       da(integral)     1     -            
+#     [0]       integral         32    'ha500004a   
+#   resp        array(hresp_e)   1     -            
+#     [0]       hresp_e          1     HRESP_ERROR  
+#   htrans      htrans_e         2     HTRANS_NONSEQ
+#   beat_index  integral         32    'd0          
+# --------------------------------------------------
+# 
+# UVM_INFO /home/pamqy165/Desktop/QuestaSim_2021_2_1/questasim/verilog_src/uvm-1.2/src/base/uvm_objection.svh(1270) @ 1665000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO ./../apb_agt/apb_monitor.sv(91) @ 1665000: uvm_test_top.env.apb_agt_0.monitor [apb_monitor] Slave 0: total 14 transfers collected
+# UVM_INFO ./../apb_agt/apb_monitor.sv(91) @ 1665000: uvm_test_top.env.apb_agt_1.monitor [apb_monitor] Slave 1: total 2 transfers collected
+# UVM_INFO ./../apb_agt/apb_monitor.sv(91) @ 1665000: uvm_test_top.env.apb_agt_2.monitor [apb_monitor] Slave 2: total 6 transfers collected
+# UVM_INFO ./../apb_agt/apb_monitor.sv(91) @ 1665000: uvm_test_top.env.apb_agt_3.monitor [apb_monitor] Slave 3: total 5 transfers collected
+# UVM_INFO ./../tb/coverage.sv(148) @ 1665000: uvm_test_top.env.cov [coverage] AHB functional coverage = 66.16%
+# UVM_INFO ./../tb/coverage.sv(149) @ 1665000: uvm_test_top.env.cov [coverage] APB functional coverage = 55.56%
+# UVM_INFO ./../testcase/base_test.sv(83) @ 1665000: uvm_test_top [RESULT] TEST PASSED
+# UVM_INFO /home/pamqy165/Desktop/QuestaSim_2021_2_1/questasim/verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 1665000: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :  152
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [NO_DPI_TSTNAME]     1
+# [RESULT]     1
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVM/COMP/NAMECHECK]     1
+# [UVM/RELNOTES]     1
+# [ahb_agent]     1
+# [ahb_driver]    24
+# [ahb_monitor]    56
+# [apb_agent]     4
+# [apb_driver]    27
+# [apb_monitor]    31
+# [coverage]     2
+# [read_test]     1
+# 
+# ** Note: $finish    : /home/pamqy165/Desktop/QuestaSim_2021_2_1/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 1665 ns  Iteration: 67  Instance: /testbench
+# Saving coverage database on exit...
+# End time: 23:49:55 on Oct 31,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1

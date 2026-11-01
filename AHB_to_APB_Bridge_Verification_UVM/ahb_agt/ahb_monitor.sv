@@ -1,90 +1,98 @@
 class ahb_monitor extends uvm_monitor;
   `uvm_component_utils(ahb_monitor)
 
-  local string msg = "[AHB_VIP][AHB_MONITOR]";
+  virtual ahb_if.MON ahb_vif;
+  uvm_analysis_port #(ahb_transaction) item_observed_port;
 
-  virtual ahb_if ahb_vif;
-
-  /** One transaction (len = 1) is published for every beat, after its data phase is completed */
-  uvm_analysis_port #(ahb_transaction) ap;
-
-  local bit               data_vld;
-  local addr_t            m_addr;
-  local bit               m_write;
-  local bit[2:0]          m_size;
-  local bit[2:0]          m_burst;
-  local bit[3:0]          m_prot;
-  local bit               m_lock;
-  local int unsigned      num_xact;
+  // Beat which is in data phase: its address phase was captured, its data phase is not finished yet
+  local bit               data_phase_valid;   // 1 = the beat in data phase is valid, 0 = no beat in data phase
+  local addr_t            m_addr;             // HADDR of that beat
+  local bit               m_write;            // HWRITE
+  local bit[2:0]          m_size;             // HSIZE
+  local bit[2:0]          m_burst;            // HBURST
+  local bit[3:0]          m_prot;             // HPROT
+  local bit               m_lock;             // HMASTLOCK
+  local htrans_e          m_trans;            // HTRANS: NONSEQ (first beat) or SEQ
+  local int unsigned      m_beat_idx;         // 0 = first beat of a burst
 
   function new(string name="ahb_monitor", uvm_component parent);
     super.new(name,parent);
+    item_observed_port = new("item_observed_port", this);
   endfunction: new
 
+  // Build phase: Get the virtual interface from uvm_config_db
   virtual function void build_phase(uvm_phase phase);
+    virtual ahb_if full_vif;
     super.build_phase(phase);
-    ap = new("ap", this);
-    if(!uvm_config_db#(virtual ahb_if)::get(null,"*","ahb_vif",ahb_vif))
-      `uvm_fatal(get_type_name(),$sformatf("Failed to get from uvm_config_db. Please check!"))
+    if(!uvm_config_db#(virtual ahb_if)::get(this,"","ahb_vif",full_vif))
+      `uvm_fatal(get_type_name(),"Cannot get virtual interface 'ahb_vif' from uvm_config_db")
+    ahb_vif = full_vif; 
   endfunction: build_phase
 
+  // Run phase: Monitor the bus and collect transactions
   virtual task run_phase(uvm_phase phase);
     forever begin
       @(ahb_vif.mon_cb);
+      
       if(ahb_vif.mon_cb.HRESETn !== 1'b1) begin
-        data_vld = 0;
+        data_phase_valid  = 0;
+        m_beat_idx        = 0;
         continue;
       end
-      /** Pipeline only advance when HREADY = 1 */
+
       if(ahb_vif.mon_cb.HREADY === 1'b1) begin
-        if(data_vld) begin 
-          m_wait = wait_cnt; 
-          publish_beat(); 
-        end
-        wait_cnt = 0;
-        capture_addr_phase();
+        if(data_phase_valid) publish_beat(); 
+        capture_addr_phase();    
       end
-      else if(data_vld) wait_cnt++;
     end
   endtask: run_phase
 
-  /** Address phase sampled when HREADY = 1, it is the data phase of the next cycle */
-  local task capture_addr_phase();
-    data_vld = ahb_vif.mon_cb.HSEL === 1'b1 &&
-               (ahb_vif.mon_cb.HTRANS === HTRANS_NONSEQ || ahb_vif.mon_cb.HTRANS === HTRANS_SEQ);
-    if(data_vld) begin
-      m_addr   = ahb_vif.mon_cb.HADDR;
-      m_write  = ahb_vif.mon_cb.HWRITE;
-      m_size   = ahb_vif.mon_cb.HSIZE;
-      m_burst  = ahb_vif.mon_cb.HBURST;
-      m_prot   = ahb_vif.mon_cb.HPROT;
-      m_lock   = ahb_vif.mon_cb.HMASTLOCK;
-    end
-  endtask: capture_addr_phase
+  // The address phase of a beat is finished, capture and update the beat index
+  local function void capture_addr_phase();
+    data_phase_valid = ahb_vif.mon_cb.HSEL === 1'b1 &&
+                      (ahb_vif.mon_cb.HTRANS === HTRANS_NONSEQ || 
+                       ahb_vif.mon_cb.HTRANS === HTRANS_SEQ);
+    if(!data_phase_valid) return;
 
-  local task publish_beat();
+    m_addr     = ahb_vif.mon_cb.HADDR;
+    m_write    = ahb_vif.mon_cb.HWRITE;
+    m_size     = ahb_vif.mon_cb.HSIZE;
+    m_burst    = ahb_vif.mon_cb.HBURST;
+    m_prot     = ahb_vif.mon_cb.HPROT;
+    m_lock     = ahb_vif.mon_cb.HMASTLOCK;
+    m_trans    = htrans_e'(ahb_vif.mon_cb.HTRANS);
+    m_beat_idx = (m_trans == HTRANS_NONSEQ) ? 0 : m_beat_idx + 1;
+  endfunction: capture_addr_phase
+
+  // The data phase of a beat is finished, publish the beat to the analysis port
+  local function void publish_beat();
     ahb_transaction xact = ahb_transaction::type_id::create("xact");
+    if($isunknown(ahb_vif.mon_cb.HRESP))
+      `uvm_error(get_type_name(),$sformatf("HRESP is X/Z at the end of data phase (addr 0x%0h)",m_addr))
+
     xact.addr       = m_addr;
     xact.xact_type  = m_write ? ahb_transaction::WRITE : ahb_transaction::READ;
     xact.xfer_size  = hsize_e'(m_size);
     xact.burst_type = hburst_e'(m_burst);
     xact.prot       = m_prot;
     xact.lock       = m_lock;
-    xact.len        = 1;
+    xact.htrans     = m_trans;
+    xact.beat_index = m_beat_idx;
+    xact.unmapped   = !is_mapped(m_addr);
+    xact.num_beats  = 1;
     xact.wdata      = new[1];
     xact.rdata      = new[1];
     xact.resp       = new[1];
     if(m_write) xact.wdata[0] = ahb_vif.mon_cb.HWDATA;
     else        xact.rdata[0] = ahb_vif.mon_cb.HRDATA;
-    xact.resp[0] = ahb_vif.mon_cb.HRESP;
-    num_xact++;
-    `uvm_info(msg,$sformatf("Collected beat:\n%s",xact.sprint()),UVM_HIGH)
-    ap.write(xact);
-  endtask: publish_beat
+    xact.resp[0] = hresp_e'(ahb_vif.mon_cb.HRESP);
 
-  virtual function void report_phase(uvm_phase phase);
-    super.report_phase(phase);
-    `uvm_info(msg,$sformatf("Total %0d beats collected",num_xact),UVM_LOW)
-  endfunction: report_phase
-
+    `uvm_info(get_type_name(),$sformatf("Collected beat: %s %s %s %s, addr=0x%08h, beat_index=%0d, resp=%s",
+      xact.xact_type.name(),xact.burst_type.name(),xact.xfer_size.name(),xact.htrans.name(),
+      xact.addr,xact.beat_index,xact.resp[0].name()),UVM_MEDIUM)
+    `uvm_info(get_type_name(),$sformatf("Collected beat:\n%s",xact.sprint()),UVM_HIGH)
+    
+    item_observed_port.write(xact);
+  endfunction: publish_beat
+  
 endclass: ahb_monitor

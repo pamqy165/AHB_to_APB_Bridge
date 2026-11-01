@@ -1,15 +1,6 @@
-# -------------------------------------------------------------
-# AHB-Lite to APB4 Bridge - UVM verification
-# Example:
-#   source project_env.bash
-#   make build
-#   make run TESTNAME=base_test
-#   make run TESTNAME=base_test SEED=random COV=ON
-# -------------------------------------------------------------
-
 TB_NAME   ?= testbench
 TESTNAME  ?= base_test
-VERBOSITY ?= UVM_MEDIUM
+VERBOSITY ?= UVM_HIGH
 RUNARG    ?=
 SEED      ?= 1
 COV       ?= OFF
@@ -31,7 +22,7 @@ VLOG =  vlog ${CMP_COV_OPT} \
         +define+UVM_NO_DPI \
         -mfcu \
         -suppress 2181 \
-        +acc=rmb \
+        +acc \
         +incdir+$(UVM_HOME)/src \
         $(UVM_HOME)/src/uvm.sv
 
@@ -72,9 +63,6 @@ cov_gui:
 cov_merge:
 	vcover merge IP_MERGE.ucdb $(filter-out IP_MERGE.ucdb,$(wildcard *.ucdb))
 
-cov_report:
-	vcover report -html -output cov_html IP_MERGE.ucdb
-
 clean:
 	rm -rf work
 	rm -rf log
@@ -96,7 +84,6 @@ help:
 	@echo "** make all       : build + run"
 	@echo "** make wave      : open waveform"
 	@echo "** make cov_merge : merge all .ucdb"
-	@echo "** make cov_report: html coverage report"
 	@echo "** make clean     : clean all generated data"
 	@echo "****************************************"
 	@echo ""

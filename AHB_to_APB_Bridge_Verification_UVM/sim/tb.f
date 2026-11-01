@@ -19,8 +19,7 @@ ${BRIDGE_ROOT}/common/definitions.sv
 ${BRIDGE_ROOT}/tb/env_pkg.sv
 ${BRIDGE_ROOT}/sequences/seq_pkg.sv
 ${BRIDGE_ROOT}/testcase/test_pkg.sv
-// SVA (bo comment khi da viet xong)
-// ${BRIDGE_ROOT}/sva/ahb_sva.sv
-// ${BRIDGE_ROOT}/sva/apb_sva.sv
-// ${BRIDGE_ROOT}/sva/bridge_sva.sv
+//${BRIDGE_ROOT}/sva/ahb_sva.sv
+//${BRIDGE_ROOT}/sva/apb_sva.sv
+//${BRIDGE_ROOT}/sva/bridge_sva.sv
 ${BRIDGE_ROOT}/tb/testbench.sv

@@ -22,7 +22,7 @@ package definitions_pkg;
   };
 
   // Timeout
-  parameter int TIMEOUT_CYCLES = 1000;
+  parameter int TIMEOUT_CYCLES = 100;
 
   // --------------------------------------------------------------------------
   // Kieu du lieu

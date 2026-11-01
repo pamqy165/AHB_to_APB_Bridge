@@ -1,152 +1,153 @@
 class ahb_driver extends uvm_driver #(ahb_transaction);
   `uvm_component_utils(ahb_driver)
 
-  local string msg = "[AHB_VIP][AHB_DRIVER]";
+  virtual ahb_if.DRV ahb_vif;
 
-  virtual ahb_if ahb_vif;
-  ahb_cfg        cfg;
-
-  /** Pipeline state: address phase of beat N overlaps data phase of beat N-1 */
-  local ahb_transaction pending_xact;   // fetched, still waiting its IDLE cycles
+  // Pipeline state: address phase of beat N overlaps data phase of beat N-1
   local ahb_transaction addr_xact;      // transaction in address phase
   local ahb_transaction data_xact;      // transaction in data phase
-  local int unsigned    addr_beat;
-  local int unsigned    data_beat;
-  local int unsigned    idle_cnt;
-  local int unsigned    wait_cnt;
-  local bit             item_open;      // item got from sequencer but not item_done yet
-  local int unsigned    obj_cnt;        // number of raised objection
-  local uvm_phase       run_ph;
+  local int unsigned    addr_beat;      // beat of addr_xact which is in address phase
+  local int unsigned    data_beat;      // beat of data_xact which is in data phase
+  local int unsigned    wait_cnt;       // cycles HREADY has been low
 
   function new(string name="ahb_driver", uvm_component parent);
-    super.new(name,parent);
+    super.new(name, parent);
   endfunction: new
 
+  // Build phase: get the virtual interface from uvm_config_db
   virtual function void build_phase(uvm_phase phase);
+    virtual ahb_if full_vif;
     super.build_phase(phase);
-    /** Applying the virtual interface received through the config db */
-    if(!uvm_config_db#(virtual ahb_if)::get(null,"*","ahb_vif",ahb_vif))
-      `uvm_fatal(get_type_name(),$sformatf("Failed to get from uvm_config_db. Please check!"))
-    if(!uvm_config_db#(ahb_cfg)::get(this,"","ahb_cfg",cfg)) begin
-      `uvm_info(msg,$sformatf("No ahb_cfg found, use default"),UVM_LOW)
-      cfg = ahb_cfg::type_id::create("cfg");
-    end
+    if(!uvm_config_db#(virtual ahb_if)::get(this,"","ahb_vif",full_vif))
+      `uvm_fatal(get_type_name(),"Cannot get virtual interface 'ahb_vif' from uvm_config_db")
+    ahb_vif = full_vif;
   endfunction: build_phase
 
+  // Run phase: drive the AHB-Lite bus, one clock cycle at a time
   virtual task run_phase(uvm_phase phase);
-    run_ph = phase;
-    phase.phase_done.set_drain_time(this, 30ns);   // let monitor/scoreboard finish the last beat
-    init_bus();
+    drive_reset_values();                   
+    wait(ahb_vif.HRESETn === 1'b1);      
     forever begin
       @(ahb_vif.drv_cb);
       if(ahb_vif.drv_cb.HRESETn !== 1'b1) begin
-        flush();
-        init_bus();
+        flush_pipeline();                   
+        drive_reset_values();
       end
-      else drive_cycle();
+      else drive_pipeline();
     end
   endtask: run_phase
 
-  /** One clock cycle of the AHB-Lite pipeline, only advance when HREADY = 1 */
-  local task drive_cycle();
+  // Drive the AHB-Lite bus for one clock cycle, including the pipeline of address and data phases
+  local task drive_pipeline();
+    // 0. AHB-Lite: the bus only moves forward when HREADY = 1
     if(ahb_vif.drv_cb.HREADY !== 1'b1) begin
       wait_cnt++;
-      if(wait_cnt == cfg.timeout_cycles)
-        `uvm_error(msg,$sformatf("HREADY is low for %0d cycles. Please check!",cfg.timeout_cycles))
+      if(wait_cnt == TIMEOUT_CYCLES)
+        `uvm_error(get_type_name(),$sformatf("HREADY is low for %0d cycles. Please check!",TIMEOUT_CYCLES))
       return;
     end
     wait_cnt = 0;
+    // 1. The beat in data phase is finished
+    complete_data_phase();
 
-    /** 1. Data phase of data_xact is completed */
-    if(data_xact != null) begin
-      data_xact.rdata[data_beat] = ahb_vif.drv_cb.HRDATA;
-      data_xact.resp[data_beat]  = ahb_vif.drv_cb.HRESP;
-      if(data_beat == data_xact.len - 1) finish_xact(data_xact);
-    end
-
-    /** 2. Address phase -> data phase */
+    // 2. The beat in address phase moves to data phase
     data_xact = addr_xact;
     data_beat = addr_beat;
 
-    /** 3. Next address phase */
-    next_addr();
+    // 3. A new beat or IDLE takes the address phase
+    drive_next_addr_phase();
 
-    /** 4. Write data of the beat which is in data phase */
-    if(data_xact != null && data_xact.xact_type == ahb_transaction::WRITE)
-      ahb_vif.drv_cb.HWDATA <= data_xact.wdata[data_beat];
-  endtask: drive_cycle
+    // 4. Write data of the beat which is now in data phase
+    drive_write_data();
+  endtask: drive_pipeline
 
-  /** Choose what is driven in the next address phase: SEQ beat, new NONSEQ or IDLE */
-  local task next_addr();
-    if(addr_xact != null && (addr_beat + 1) < addr_xact.len) begin
+  // Complete the data phase of the transaction in data_xact, and return it to the sequence if it is the last beat
+  local function void complete_data_phase();
+    if(data_xact == null) return;
+
+    if($isunknown(ahb_vif.drv_cb.HRESP))
+      `uvm_error(get_type_name(),$sformatf("HRESP is X/Z at the end of data phase (beat %0d)",data_beat))
+    data_xact.rdata[data_beat] = ahb_vif.drv_cb.HRDATA;
+    data_xact.resp[data_beat]  = hresp_e'(ahb_vif.drv_cb.HRESP);
+
+    if(data_beat == data_xact.num_beats - 1) begin
+      `uvm_info(get_type_name(),$sformatf("Done transaction:\n%s", data_xact.sprint()), UVM_HIGH)
+      seq_item_port.put_response(data_xact);
+    end
+  endfunction: complete_data_phase
+
+  // Drive the address phase of the next beat: the next beat of the transaction in address phase,
+  // the first beat of a new transaction, or IDLE if there is nothing to send
+  local task drive_next_addr_phase();
+    // If the transaction in address phase still has beats, drive the next one
+    if((addr_xact != null) && ((addr_beat + 1) < addr_xact.num_beats)) begin
       addr_beat++;
-      drive_addr(addr_xact, addr_beat);
-      return;
+      drive_addr_phase(addr_xact, addr_beat);
+      return;                              
     end
     addr_xact = null;
 
-    /** back_to_back = 0: wait the previous transaction done before getting a new one */
-    if(pending_xact == null && (cfg.back_to_back || data_xact == null)) fetch_xact();
-
-    if(pending_xact != null) begin
-      if(idle_cnt > 0) begin
-        idle_cnt--;
-        drive_idle();
-      end
-      else begin
-        addr_xact    = pending_xact;
-        pending_xact = null;
-        addr_beat    = 0;
-        drive_addr(addr_xact, 0);
-      end
+    // The address phase is free: take a new transaction from the sequencer if there is one
+    fetch_item_from_sequencer();          
+    if(addr_xact != null) begin
+      addr_beat = 0;
+      drive_addr_phase(addr_xact, 0);
     end
-    else drive_idle();
-  endtask: next_addr
+    else ahb_vif.drv_cb.HTRANS <= HTRANS_IDLE; 
+  endtask: drive_next_addr_phase
 
-  local task fetch_xact();
-    ahb_transaction xact;
-    seq_item_port.try_next_item(xact);
-    if(xact == null) return;
-    item_open = 1;
-    run_ph.raise_objection(this, "AHB transaction is on going");
-    obj_cnt++;
+
+  // Drive the write data of the beat which is now in data phase, if it is a write transaction
+  local function void drive_write_data();
+    if((data_xact != null) && (data_xact.xact_type == ahb_transaction::WRITE))
+      ahb_vif.drv_cb.HWDATA <= data_xact.wdata[data_beat];
+  endfunction: drive_write_data
+
+  // Get a new transaction from the sequencer, clone it, and put the clone in the address phase (addr_xact).
+  local task fetch_item_from_sequencer();
+    ahb_transaction req_item;   
+    ahb_transaction xact;     
+    seq_item_port.try_next_item(req_item);
+    if(req_item == null) return;
+    $cast(xact, req_item.clone());
+    xact.set_id_info(req_item);    
+    seq_item_port.item_done(); 
     xact.init_result();
-    pending_xact = xact;
-    idle_cnt     = xact.idle_cycles;
-    `uvm_info(msg,$sformatf("Get transaction:\n%s",xact.sprint()),UVM_HIGH)
-    if(cfg.back_to_back) release_item();
-  endtask: fetch_xact
+    addr_xact = xact;
+    `uvm_info(get_type_name(),$sformatf("Get transaction:\n%s", xact.sprint()), UVM_HIGH)
+  endtask: fetch_item_from_sequencer
+  
+  // Drive the address-phase signals of one beat of a transaction
+  local function void drive_addr_phase(ahb_transaction xact, int unsigned beat);
+    ahb_vif.drv_cb.HSEL      <= 1'b1;
+    ahb_vif.drv_cb.HTRANS    <= xact.get_beat_trans(beat);
+    ahb_vif.drv_cb.HADDR     <= xact.get_beat_addr(beat);
+    ahb_vif.drv_cb.HWRITE    <= (xact.xact_type == ahb_transaction::WRITE);
+    ahb_vif.drv_cb.HSIZE     <= xact.xfer_size;
+    ahb_vif.drv_cb.HBURST    <= xact.burst_type;
+    ahb_vif.drv_cb.HPROT     <= xact.prot;
+    ahb_vif.drv_cb.HMASTLOCK <= xact.lock;
+  endfunction: drive_addr_phase
 
-  local function void finish_xact(ahb_transaction xact);
-    `uvm_info(msg,$sformatf("Done transaction:\n%s",xact.sprint()),UVM_HIGH)
-    if(!cfg.back_to_back) release_item();
-    if(obj_cnt > 0) begin
-      run_ph.drop_objection(this, "AHB transaction is done");
-      obj_cnt--;
+  // Reset in the middle of the test: drop everything, but still answer the sequences so they do not hang
+  local function void flush_pipeline();
+    ahb_transaction aborted_items[$];
+    // addr_xact and data_xact can be the same object (multi-beat burst)
+    if(data_xact != null)                           aborted_items.push_back(data_xact);
+    if(addr_xact != null && addr_xact != data_xact) aborted_items.push_back(addr_xact);
+    foreach(aborted_items[i]) begin
+      `uvm_warning(get_type_name(),$sformatf("Transaction (addr=0x%0h) is aborted by reset", aborted_items[i].addr))
+      seq_item_port.put_response(aborted_items[i]);
     end
-  endfunction: finish_xact
-
-  local function void release_item();
-    if(item_open) begin
-      seq_item_port.item_done();
-      item_open = 0;
-    end
-  endfunction: release_item
-
-  /** Reset in the middle of simulation: drop everything */
-  local task flush();
     addr_xact    = null;
     data_xact    = null;
-    pending_xact = null;
+    addr_beat    = 0;
+    data_beat    = 0;
     wait_cnt     = 0;
-    release_item();
-    while(obj_cnt > 0) begin
-      run_ph.drop_objection(this, "AHB reset");
-      obj_cnt--;
-    end
-  endtask: flush
+  endfunction: flush_pipeline
 
-  local task init_bus();
+  // Value of the bus at start and during reset, so that the slave sees a valid (idle) bus
+  local function void drive_reset_values();
     ahb_vif.drv_cb.HSEL      <= 1'b1;
     ahb_vif.drv_cb.HTRANS    <= HTRANS_IDLE;
     ahb_vif.drv_cb.HADDR     <= '0;
@@ -156,21 +157,6 @@ class ahb_driver extends uvm_driver #(ahb_transaction);
     ahb_vif.drv_cb.HPROT     <= 4'b0011;
     ahb_vif.drv_cb.HMASTLOCK <= 1'b0;
     ahb_vif.drv_cb.HWDATA    <= '0;
-  endtask: init_bus
-
-  local task drive_idle();
-    ahb_vif.drv_cb.HTRANS    <= HTRANS_IDLE;
-  endtask: drive_idle
-
-  local task drive_addr(ahb_transaction xact, int unsigned beat);
-    ahb_vif.drv_cb.HSEL      <= 1'b1;
-    ahb_vif.drv_cb.HTRANS    <= xact.get_beat_trans(beat);
-    ahb_vif.drv_cb.HADDR     <= xact.get_beat_addr(beat);
-    ahb_vif.drv_cb.HWRITE    <= (xact.xact_type == ahb_transaction::WRITE);
-    ahb_vif.drv_cb.HSIZE     <= xact.xfer_size;
-    ahb_vif.drv_cb.HBURST    <= xact.burst_type;
-    ahb_vif.drv_cb.HPROT     <= xact.prot;
-    ahb_vif.drv_cb.HMASTLOCK <= xact.lock;
-  endtask: drive_addr
+  endfunction: drive_reset_values
 
 endclass: ahb_driver

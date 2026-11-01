@@ -1,125 +1,105 @@
-/** Reactive APB slave (one instance per slave):
-      SETUP  (PSEL=1, PENABLE=0) -> choose wait state / error
-      ACCESS (PENABLE=1)         -> PREADY low for <wait> cycles, then PREADY high
-    Write is committed to the slave memory at the end of ACCESS (strobe is applied) */
 class apb_driver extends uvm_driver #(apb_transaction);
   `uvm_component_utils(apb_driver)
 
-  local string msg = "[APB_VIP][APB_DRIVER]";
+  virtual apb_if.DRV apb_vif;
+  apb_cfg            cfg;
 
-  virtual apb_if apb_vif;
-  apb_cfg        cfg;
-
-  /** Memory of this slave, key = word index */
-  local data_t                  mem[int unsigned];
-
-  /** Current transfer */
-  local bit                     busy;
-  local bit[SLAVE_ABITS-1:0]    cur_addr;
-  local bit                     cur_write;
-  local bit                     cur_err;
-  local int unsigned            remaining;
-
-  /** Value which is driven on the bus */
-  local bit                     ready_v;
-  local bit                     err_v;
-  local data_t                  rdata_v;
+  // Memory of this slave, key = word index
+  local data_t       mem[int unsigned];
 
   function new(string name="apb_driver", uvm_component parent);
     super.new(name,parent);
   endfunction: new
 
+  // Build phase
   virtual function void build_phase(uvm_phase phase);
+    virtual apb_if full_vif;
     super.build_phase(phase);
-    /** vif and cfg of this instance are set by apb_agent */
-    if(!uvm_config_db#(virtual apb_if)::get(this,"","apb_vif",apb_vif))
-      `uvm_fatal(get_type_name(),$sformatf("Failed to get from uvm_config_db. Please check!"))
+
+    if(!uvm_config_db#(virtual apb_if)::get(this,"","apb_vif",full_vif))
+      `uvm_fatal(get_type_name(),"Cannot get virtual interface 'apb_vif' from uvm_config_db")
+    apb_vif = full_vif; 
+
     if(!uvm_config_db#(apb_cfg)::get(this,"","apb_cfg",cfg))
-      `uvm_fatal(get_type_name(),$sformatf("Failed to get apb_cfg from uvm_config_db. Please check!"))
+      `uvm_fatal(get_type_name(),"Cannot get 'apb_cfg' from uvm_config_db")
   endfunction: build_phase
 
+  // Run phase
   virtual task run_phase(uvm_phase phase);
-    init_bus();
-    forever begin
-      @(apb_vif.drv_cb);
-      if(apb_vif.drv_cb.PRESETn !== 1'b1) begin
-        busy = 0;
-        init_bus();
-      end
-      else drive_cycle();
-    end
+    drive_response(1'b0, 1'b0, '0);
+    forever serve_transfer();
   endtask: run_phase
 
-  local task drive_cycle();
-    if(!busy) begin
-      /** SETUP phase */
-      if(apb_vif.drv_cb.PSEL === 1'b1 && apb_vif.drv_cb.PENABLE === 1'b0) start_transfer();
+  // Serve a transfer: wait for the SETUP phase, then wait for the configured number of wait states, then drive the response
+  local task serve_transfer();
+    bit[SLAVE_ABITS-1:0] addr;
+    bit                  is_write;
+    bit                  is_error;
+    int unsigned         wait_states;
+
+    // SETUP phase: PSEL = 1 and PENABLE = 0
+    do begin
+      @(apb_vif.drv_cb);
+      if(in_reset()) return;
+    end 
+    while(!(apb_vif.drv_cb.PSEL === 1'b1 && apb_vif.drv_cb.PENABLE === 1'b0));
+
+    addr        = apb_vif.drv_cb.PADDR;
+    is_write    = apb_vif.drv_cb.PWRITE;
+    is_error    = cfg.is_err_addr(addr);
+    wait_states = cfg.wait_states;
+  
+    `uvm_info(get_type_name(),$sformatf("Slave %0d: %s addr = 0x%03h, %0d wait state(s), error = %0d",
+      cfg.slave_idx, is_write ? "WRITE" : "READ", addr, wait_states, is_error), UVM_HIGH)
+
+    // Wait states
+    repeat(wait_states) begin
+      @(apb_vif.drv_cb);
+      if(in_reset()) return;
     end
-    else if(apb_vif.drv_cb.PENABLE === 1'b1) begin
-      /** ACCESS phase */
-      if(ready_v) complete_transfer();
-      else begin
-        remaining--;
-        if(remaining == 0) respond();
-      end
-    end
-  endtask: drive_cycle
 
-  local task start_transfer();
-    cur_addr  = apb_vif.drv_cb.PADDR;
-    cur_write = apb_vif.drv_cb.PWRITE;
-    cur_err   = cfg.is_err_addr(cur_addr);
-    remaining = $urandom_range(cfg.max_wait, cfg.min_wait);
-    busy      = 1;
-    if(remaining == 0) respond();
-  endtask: start_transfer
+    // Drive the response: PREADY = 1, PSLVERR = is_error, PRDATA = read_mem() for a read
+    drive_response(1'b1, is_error, is_write ? '0 : read_mem(addr));
 
-  /** Drive PREADY (and read data / PSLVERR) */
-  local task respond();
-    ready_v = 1'b1;
-    err_v   = cur_err;
-    if(!cur_write) rdata_v = read_mem(cur_addr);
-    drive_resp();
-  endtask: respond
+    // Wait for the caller to drop PSEL, then update the memory for a write
+    @(apb_vif.drv_cb);
+    if(in_reset()) return;
+    if(is_write && !is_error)   
+      write_mem(addr, apb_vif.drv_cb.PWDATA, apb_vif.drv_cb.PSTRB);
+    drive_response(1'b0, 1'b0, '0);  
+  endtask: serve_transfer
 
-  /** PREADY is sampled high at this edge -> transfer is finished */
-  local task complete_transfer();
-    data_t cur_data;
-    strb_t strb;
-    if(cur_write && !cur_err) begin
-      cur_data = read_mem(cur_addr);
-      strb     = apb_vif.drv_cb.PSTRB;
-      for(int byte_idx = 0; byte_idx < STRB_WIDTH; byte_idx++)
-        if(strb[byte_idx]) cur_data[8*byte_idx +: 8] = apb_vif.drv_cb.PWDATA[8*byte_idx +: 8];
-      mem[cur_addr[SLAVE_ABITS-1:2]] = cur_data;
-    end
-    busy    = 0;
-    ready_v = 0;
-    err_v   = 0;
-    rdata_v = '0;
-    drive_resp();
-  endtask: complete_transfer
+  // Reset active: release the response pins and tell the caller to drop the transfer
+  local function bit in_reset();
+    if(apb_vif.drv_cb.PRESETn === 1'b1) return 1'b0;
+    drive_response(1'b0, 1'b0, '0);
+    return 1'b1;
+  endfunction: in_reset
 
-  local task init_bus();
-    ready_v = 0;
-    err_v   = 0;
-    rdata_v = '0;
-    drive_resp();
-  endtask: init_bus
+  // Drive the response pins: PREADY, PSLVERR, PRDATA
+  local function void drive_response(bit ready, bit err, data_t rdata);
+    apb_vif.drv_cb.PREADY  <= ready;
+    apb_vif.drv_cb.PSLVERR <= err;
+    apb_vif.drv_cb.PRDATA  <= rdata;
+  endfunction: drive_response
 
-  local task drive_resp();
-    apb_vif.drv_cb.PREADY  <= ready_v;
-    apb_vif.drv_cb.PSLVERR <= err_v;
-    apb_vif.drv_cb.PRDATA  <= rdata_v;
-  endtask: drive_resp
-
+  // Read a word of the memory
   local function data_t read_mem(bit[SLAVE_ABITS-1:0] paddr);
     int unsigned widx = paddr[SLAVE_ABITS-1:2];
     if(mem.exists(widx)) return mem[widx];
     return cfg.get_init_data(paddr);
   endfunction: read_mem
 
-  /** Backdoor access, for test use */
+  // Write a word of the memory
+  local function void write_mem(bit[SLAVE_ABITS-1:0] paddr, data_t data, strb_t strb);
+    data_t word = read_mem(paddr);
+    for(int byte_idx = 0; byte_idx < STRB_WIDTH; byte_idx++)
+      if(strb[byte_idx]) word[8*byte_idx +: 8] = data[8*byte_idx +: 8];
+    mem[paddr[SLAVE_ABITS-1:2]] = word;
+  endfunction: write_mem
+
+  // Backdoor access to the memory, for test use (load data before a test).
+  // The scoreboard keeps its own reference memory: it must be updated with the same data.
   function void poke(bit[SLAVE_ABITS-1:0] paddr, data_t data);
     mem[paddr[SLAVE_ABITS-1:2]] = data;
   endfunction: poke
