@@ -2,10 +2,10 @@ class apb_driver extends uvm_driver #(apb_transaction);
   `uvm_component_utils(apb_driver)
 
   virtual apb_if.DRV apb_vif;
-  apb_cfg            cfg;
+  apb_cfg cfg;
 
   // Memory of this slave, key = word index
-  local data_t       mem[int unsigned];
+  local data_t mem[int unsigned];
 
   function new(string name="apb_driver", uvm_component parent);
     super.new(name,parent);
@@ -49,7 +49,7 @@ class apb_driver extends uvm_driver #(apb_transaction);
     is_error    = cfg.is_err_addr(addr);
     wait_states = cfg.wait_states;
   
-    `uvm_info(get_type_name(),$sformatf("Slave %0d: %s addr = 0x%03h, %0d wait state(s), error = %0d",
+    `uvm_info(get_type_name(), $sformatf("Slave %0d: %s addr = 0x%03h, %0d wait state(s), error = %0d",
       cfg.slave_idx, is_write ? "WRITE" : "READ", addr, wait_states, is_error), UVM_HIGH)
 
     // Wait states
@@ -97,15 +97,5 @@ class apb_driver extends uvm_driver #(apb_transaction);
       if(strb[byte_idx]) word[8*byte_idx +: 8] = data[8*byte_idx +: 8];
     mem[paddr[SLAVE_ABITS-1:2]] = word;
   endfunction: write_mem
-
-  // Backdoor access to the memory, for test use (load data before a test).
-  // The scoreboard keeps its own reference memory: it must be updated with the same data.
-  function void poke(bit[SLAVE_ABITS-1:0] paddr, data_t data);
-    mem[paddr[SLAVE_ABITS-1:2]] = data;
-  endfunction: poke
-
-  function data_t peek(bit[SLAVE_ABITS-1:0] paddr);
-    return read_mem(paddr);
-  endfunction: peek
 
 endclass: apb_driver

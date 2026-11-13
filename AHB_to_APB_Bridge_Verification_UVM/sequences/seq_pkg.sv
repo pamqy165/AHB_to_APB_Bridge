@@ -11,6 +11,9 @@ package seq_pkg;
   `include "ahb_base_sequence.sv"
   `include "ahb_write_sequence.sv"
   `include "ahb_read_sequence.sv"
+  `include "ahb_b2b_sequence.sv"
+  `include "ahb_invalid_cycle_sequence.sv"
+  `include "ahb_random_sequence.sv"
 
 endpackage: seq_pkg
 

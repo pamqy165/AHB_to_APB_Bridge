@@ -2,7 +2,7 @@ class apb_monitor extends uvm_monitor;
   `uvm_component_utils(apb_monitor)
 
   virtual apb_if.MON apb_vif;
-  apb_cfg            cfg;
+  apb_cfg cfg;
 
   uvm_analysis_port #(apb_transaction) item_observed_port;
 
@@ -79,7 +79,7 @@ class apb_monitor extends uvm_monitor;
     xact.wait_cycles = wait_cnt;
 
     if(apb_vif.mon_cb.PWRITE) xact.wdata = apb_vif.mon_cb.PWDATA;
-    else                      xact.rdata = apb_vif.mon_cb.PRDATA;
+    else xact.rdata = apb_vif.mon_cb.PRDATA;
     num_xact++;
     `uvm_info(get_type_name(), $sformatf("Collected transfer:\n%s", xact.sprint()), UVM_HIGH)
     item_observed_port.write(xact);

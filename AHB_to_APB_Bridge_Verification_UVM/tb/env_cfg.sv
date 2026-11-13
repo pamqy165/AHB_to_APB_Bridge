@@ -3,14 +3,9 @@ class env_cfg extends uvm_object;
   ahb_cfg ahb_cfg_h;
   apb_cfg apb_cfg_h[NUM_SLAVES];
 
-  bit     has_scoreboard = 1;
-  bit     has_coverage   = 1;
-
   `uvm_object_utils_begin (env_cfg)
-    `uvm_field_object       (ahb_cfg_h                  ,UVM_DEFAULT )
-    `uvm_field_sarray_object(apb_cfg_h                  ,UVM_DEFAULT )
-    `uvm_field_int          (has_scoreboard             ,UVM_DEFAULT |UVM_DEC )
-    `uvm_field_int          (has_coverage               ,UVM_DEFAULT |UVM_DEC )
+    `uvm_field_object       (ahb_cfg_h ,UVM_DEFAULT )
+    `uvm_field_sarray_object(apb_cfg_h ,UVM_DEFAULT )
   `uvm_object_utils_end
 
   function new(string name = "env_cfg");

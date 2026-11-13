@@ -12,7 +12,7 @@ class coverage extends uvm_component;
   local hsize_e                         cv_ahb_size;
   local hburst_e                        cv_ahb_burst;
   local bit[1:0]                        cv_ahb_prot;      // HPROT[1:0] -> PPROT
-  local bit[1:0]                        cv_ahb_off;       // HADDR[1:0]
+  local bit[1:0]                        cv_ahb_offset;       // HADDR[1:0]
   local bit[2:0]                        cv_ahb_region;    // 0..NUM_SLAVES-1: slave, 4: unmapped
   local bit                             cv_ahb_resp;
 
@@ -47,7 +47,7 @@ class coverage extends uvm_component;
     cp_prot : coverpoint cv_ahb_prot {
       bins prot[] = {[0:3]};
     }
-    cp_off : coverpoint cv_ahb_off {
+    cp_off : coverpoint cv_ahb_offset {
       bins off[] = {[0:3]};
     }
     cp_region : coverpoint cv_ahb_region {
@@ -122,24 +122,24 @@ class coverage extends uvm_component;
     apb_item_collected_export = new("apb_item_collected_export", this);
   endfunction: build_phase
 
-  virtual function void write_cov_ahb(ahb_transaction t);
-    int slave_idx = get_slave_idx(t.addr);
-    cv_ahb_type   = t.xact_type;
-    cv_ahb_size   = t.xfer_size;
-    cv_ahb_burst  = t.burst_type;
-    cv_ahb_prot   = t.prot[1:0];
-    cv_ahb_off    = t.addr[1:0];
+  virtual function void write_cov_ahb(ahb_transaction xact);
+    int slave_idx = get_slave_idx(xact.addr);
+    cv_ahb_type   = xact.xact_type;
+    cv_ahb_size   = xact.xfer_size;
+    cv_ahb_burst  = xact.burst_type;
+    cv_ahb_prot   = xact.prot[1:0];
+    cv_ahb_offset = xact.addr[1:0];
     cv_ahb_region = (slave_idx < 0) ? 3'd4 : slave_idx[2:0];
-    cv_ahb_resp   = (t.resp[0] == HRESP_ERROR);
+    cv_ahb_resp   = (xact.resp[0] == HRESP_ERROR);
     ahb_cg.sample();
   endfunction: write_cov_ahb
 
-  virtual function void write_cov_apb(apb_transaction t);
-    cv_apb_slave = t.slave_idx;
-    cv_apb_type  = t.xact_type;
-    cv_apb_err   = t.slverr;
-    cv_apb_wait  = t.wait_cycles;
-    cv_apb_strb  = t.pstrb;
+  virtual function void write_cov_apb(apb_transaction xact);
+    cv_apb_slave = xact.slave_idx;
+    cv_apb_type  = xact.xact_type;
+    cv_apb_err   = xact.slverr;
+    cv_apb_wait  = xact.wait_cycles;
+    cv_apb_strb  = xact.pstrb;
     apb_cg.sample();
   endfunction: write_cov_apb
 

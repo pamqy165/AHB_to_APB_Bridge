@@ -65,10 +65,13 @@ class ahb_driver extends uvm_driver #(ahb_transaction);
   local function void complete_data_phase();
     if(data_xact == null) return;
 
-    if($isunknown(ahb_vif.drv_cb.HRESP))
-      `uvm_error(get_type_name(),$sformatf("HRESP is X/Z at the end of data phase (beat %0d)",data_beat))
-    data_xact.rdata[data_beat] = ahb_vif.drv_cb.HRDATA;
-    data_xact.resp[data_beat]  = hresp_e'(ahb_vif.drv_cb.HRESP);
+    // An invalid cycle has no data phase: nothing to sample, it is only returned to the sequence
+    if(data_xact.cycle_type == ahb_transaction::CYCLE_VALID) begin
+      if($isunknown(ahb_vif.drv_cb.HRESP))
+        `uvm_error(get_type_name(),$sformatf("HRESP is X/Z at the end of data phase (beat %0d)",data_beat))
+      data_xact.rdata[data_beat] = ahb_vif.drv_cb.HRDATA;
+      data_xact.resp[data_beat]  = hresp_e'(ahb_vif.drv_cb.HRESP);
+    end
 
     if(data_beat == data_xact.num_beats - 1) begin
       `uvm_info(get_type_name(),$sformatf("Done transaction:\n%s", data_xact.sprint()), UVM_HIGH)
@@ -93,13 +96,17 @@ class ahb_driver extends uvm_driver #(ahb_transaction);
       addr_beat = 0;
       drive_addr_phase(addr_xact, 0);
     end
-    else ahb_vif.drv_cb.HTRANS <= HTRANS_IDLE; 
+    else begin
+      ahb_vif.drv_cb.HSEL   <= 1'b1;     // an invalid cycle may have set HSEL = 0
+      ahb_vif.drv_cb.HTRANS <= HTRANS_IDLE;
+    end
   endtask: drive_next_addr_phase
 
 
   // Drive the write data of the beat which is now in data phase, if it is a write transaction
   local function void drive_write_data();
-    if((data_xact != null) && (data_xact.xact_type == ahb_transaction::WRITE))
+    if((data_xact != null) && (data_xact.cycle_type == ahb_transaction::CYCLE_VALID) &&
+       (data_xact.xact_type == ahb_transaction::WRITE))
       ahb_vif.drv_cb.HWDATA <= data_xact.wdata[data_beat];
   endfunction: drive_write_data
 
@@ -119,7 +126,7 @@ class ahb_driver extends uvm_driver #(ahb_transaction);
   
   // Drive the address-phase signals of one beat of a transaction
   local function void drive_addr_phase(ahb_transaction xact, int unsigned beat);
-    ahb_vif.drv_cb.HSEL      <= 1'b1;
+    ahb_vif.drv_cb.HSEL      <= (xact.cycle_type != ahb_transaction::CYCLE_HSEL_LOW);
     ahb_vif.drv_cb.HTRANS    <= xact.get_beat_trans(beat);
     ahb_vif.drv_cb.HADDR     <= xact.get_beat_addr(beat);
     ahb_vif.drv_cb.HWRITE    <= (xact.xact_type == ahb_transaction::WRITE);

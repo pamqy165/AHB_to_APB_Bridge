@@ -8,6 +8,7 @@ class apb_cfg extends uvm_object;
   int                     slave_idx   = 0;
   bit                     err_addr_en = 0;
   bit[SLAVE_ABITS-1:0]    err_addr    = 0;
+  bit[SLAVE_ABITS-1:0]    err_mask    = 12'hFFC;   // address bits compared with err_addr (default: the whole word, as before)
   int unsigned            wait_states = 0;
 
   `uvm_object_utils_begin (apb_cfg)
@@ -15,6 +16,7 @@ class apb_cfg extends uvm_object;
     `uvm_field_int        (slave_idx                          ,UVM_ALL_ON |UVM_DEC )
     `uvm_field_int        (err_addr_en                        ,UVM_ALL_ON |UVM_DEC )
     `uvm_field_int        (err_addr                           ,UVM_ALL_ON |UVM_HEX )
+    `uvm_field_int        (err_mask                           ,UVM_ALL_ON |UVM_HEX )
     `uvm_field_int        (wait_states                        ,UVM_ALL_ON |UVM_DEC )
   `uvm_object_utils_end
 
@@ -28,7 +30,7 @@ class apb_cfg extends uvm_object;
   endfunction: check_cfg
 
   function bit is_err_addr(bit[SLAVE_ABITS-1:0] paddr);
-    return err_addr_en && (paddr[SLAVE_ABITS-1:2] == err_addr[SLAVE_ABITS-1:2]);
+    return err_addr_en && ((paddr & err_mask) == (err_addr & err_mask));
   endfunction: is_err_addr
 
   //   [DATA_WIDTH-1:DATA_WIDTH-8] = INIT_PATTERN, [SLAVE_ID_LSB+:2] = slave_idx, [SLAVE_ABITS-3:0] = word index

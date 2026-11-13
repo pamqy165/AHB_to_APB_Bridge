@@ -14,15 +14,12 @@ module testbench;
   // --------------------------------------------------------------------------
   logic HCLK;
   logic HRESETn;
-
+  
   initial HCLK = 1'b0;
-  always #5 HCLK = ~HCLK;   // 100MHz
+  always #5 HCLK =~ HCLK;    //100MHz
 
-  initial begin
-    HRESETn = 1'b0;
-    repeat(5) @(posedge HCLK); #1; 
-    HRESETn = 1'b1;
-  end
+  reset_if rst_if(.HCLK(HCLK));
+  assign HRESETn = rst_if.HRESETn;
 
   // --------------------------------------------------------------------------
   // Interfaces
@@ -100,6 +97,7 @@ module testbench;
   // UVM configuration and test start
   // --------------------------------------------------------------------------
   initial begin
+    uvm_config_db#(virtual reset_if)::set(null, "uvm_test_top", "rst_vif", rst_if);
     uvm_config_db#(virtual ahb_if)::set(null, "uvm_test_top", "ahb_vif", ahb_vif);
     uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif_0", apb_vif[0]);
     uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif_1", apb_vif[1]);

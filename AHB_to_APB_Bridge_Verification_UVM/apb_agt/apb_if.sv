@@ -12,7 +12,7 @@ interface apb_if import definitions_pkg::*; (input logic PCLK, input logic PRESE
   logic                       PSLVERR;
   logic[DATA_WIDTH-1:0]       PRDATA;
 
-  // Driver clocking block (APB slave side: samples the request, drives the response)
+  // Driver clocking block
   clocking drv_cb @(posedge PCLK);
     default input #1step output #1;
     input  PRESETn, PADDR, PPROT, PSEL, PENABLE, PWRITE, PWDATA, PSTRB;

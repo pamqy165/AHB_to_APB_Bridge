@@ -38,25 +38,18 @@ class env extends uvm_env;
     end
 
     // The scoreboard and coverage get the env_cfg object.
-    if(cfg.has_scoreboard) begin
-      uvm_config_db#(env_cfg)::set(this,"sb", "env_cfg", cfg);
-      sb = scoreboard::type_id::create("sb", this);
-    end
-    if(cfg.has_coverage) 
-      cov = coverage::type_id::create("cov", this);
+    uvm_config_db#(env_cfg)::set(this, "sb", "env_cfg", cfg);
+    sb  = scoreboard::type_id::create("sb", this);
+    cov = coverage::type_id::create("cov", this);
   endfunction: build_phase
 
   virtual function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
-    if(cfg.has_scoreboard) begin
-      ahb_agt.item_observed_port.connect(sb.ahb_item_collected_export);
-      foreach(apb_agt[idx]) 
-        apb_agt[idx].item_observed_port.connect(sb.apb_item_collected_export);
-    end
-    if(cfg.has_coverage) begin
-      ahb_agt.item_observed_port.connect(cov.ahb_item_collected_export);
-      foreach(apb_agt[idx]) 
-        apb_agt[idx].item_observed_port.connect(cov.apb_item_collected_export);
+    ahb_agt.item_observed_port.connect(sb.ahb_item_collected_export);
+    ahb_agt.item_observed_port.connect(cov.ahb_item_collected_export);
+    foreach(apb_agt[idx]) begin
+      apb_agt[idx].item_observed_port.connect(sb.apb_item_collected_export);
+      apb_agt[idx].item_observed_port.connect(cov.apb_item_collected_export);
     end
   endfunction: connect_phase
 

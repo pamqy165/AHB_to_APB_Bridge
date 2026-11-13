@@ -86,12 +86,7 @@ class ahb_monitor extends uvm_monitor;
     if(m_write) xact.wdata[0] = ahb_vif.mon_cb.HWDATA;
     else        xact.rdata[0] = ahb_vif.mon_cb.HRDATA;
     xact.resp[0] = hresp_e'(ahb_vif.mon_cb.HRESP);
-
-    `uvm_info(get_type_name(),$sformatf("Collected beat: %s %s %s %s, addr=0x%08h, beat_index=%0d, resp=%s",
-      xact.xact_type.name(),xact.burst_type.name(),xact.xfer_size.name(),xact.htrans.name(),
-      xact.addr,xact.beat_index,xact.resp[0].name()),UVM_MEDIUM)
-    `uvm_info(get_type_name(),$sformatf("Collected beat:\n%s",xact.sprint()),UVM_HIGH)
-    
+    `uvm_info(get_type_name(),$sformatf("Collected beat:\n%s", xact.sprint()), UVM_HIGH)
     item_observed_port.write(xact);
   endfunction: publish_beat
   

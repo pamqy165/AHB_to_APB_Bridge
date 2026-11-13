@@ -1,27 +1,23 @@
 // Read one transaction (a single beat or a burst) starting at start_addr.
 //   hsize, hburst : transfer size and burst type
-// Everything else (protection bits, number of beats of an INCR burst) is random but legal.
+//   hprot         : HPROT value. Negative = random
+//   incr_beats    : number of beats (1..16) of an HBURST_INCR burst. 0 = random
+// Everything else is random but legal.
 class ahb_read_sequence extends ahb_base_sequence;
   `uvm_object_utils(ahb_read_sequence)
 
-  addr_t    start_addr;
-  hsize_e   hsize  = HSIZE_WORD;
-  hburst_e  hburst = HBURST_SINGLE;
+  addr_t        start_addr;
+  hsize_e       hsize      = HSIZE_WORD;
+  hburst_e      hburst     = HBURST_SINGLE;
+  int           hprot      = -1;
+  int unsigned  incr_beats = 0;
 
   function new(string name="ahb_read_sequence");
     super.new(name);
   endfunction: new
 
   virtual task body();
-    ahb_transaction xact = ahb_transaction::type_id::create("xact");
-
-    if(!xact.randomize() with { xact_type  == ahb_transaction::READ;
-                                addr       == start_addr;
-                                xfer_size  == hsize;
-                                burst_type == hburst; })
-      `uvm_fatal(get_type_name(), $sformatf("Cannot randomize a read transaction (addr=0x%08h)", start_addr))
-
-    send(xact);
+    send(make_read(start_addr, hsize, hburst, hprot, incr_beats));
   endtask: body
 
 endclass: ahb_read_sequence
